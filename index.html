@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гараж 11 — автосервис в Минске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F4F0;--ink:#18181B;--mute:#5d5c58;--line:#18181B33;--acc:#E04F16;--acc-ink:#fff;--panel:#ebe9e3;
+ --sans:'Archivo',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18181B;--ink:#F5F4F0;--mute:#a7a59f;--line:#f5f4f040;--acc:#FF6A2E;--acc-ink:#18181B;--panel:#222226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#18181B;--ink:#F5F4F0;--mute:#a7a59f;--line:#f5f4f040;--acc:#FF6A2E;--acc-ink:#18181B;--panel:#222226;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.wrap{display:grid;grid-template-columns:minmax(340px,38%) 1fr;min-height:100vh}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:40px 40px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px;overflow:auto}
+.name{font:800 22px/1 var(--sans);letter-spacing:-.02em}
+.name b{color:var(--acc)}
+h1{font:800 clamp(40px,4.4vw,68px)/.98 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--mono)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.status[data-open="true"] .dot{background:#2f9e44}
+dl.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font:400 14px/1.5 var(--mono)}
+dl.facts dt{color:var(--mute)}dl.facts dd{margin:0}
+.cta{margin-top:auto}
+:root{--glass:rgba(245,244,240,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(24,24,27,.38)}}
+:root[data-theme="dark"]{--glass:rgba(24,24,27,.38)}
+aside>*:not(.disc){position:relative;z-index:1}
+.disc{position:absolute;right:-150px;bottom:-70px;width:410px;height:410px;z-index:0;pointer-events:none}
+.glass{position:relative;overflow:hidden;padding:14px;border-radius:28px;background:var(--glass);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:url(#lens) blur(3px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 22px rgba(255,255,255,.18),0 14px 34px rgba(0,0,0,.22)}
+.glass .btn{border-radius:18px}
+.glass .note{padding:0 4px 4px;color:var(--ink)}
+.spec{position:absolute;left:0;top:0;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.6),transparent 65%);opacity:0;pointer-events:none}
+.btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 20px;background:var(--acc);color:var(--acc-ink);font:700 17px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.note{font:400 13px/1.5 var(--mono);color:var(--mute);margin:10px 0 0}
+main{padding:40px 56px 0;max-width:980px}
+section{padding:0 0 72px}
+h2{font:800 clamp(28px,3vw,40px)/1.05 var(--sans);letter-spacing:-.03em;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:56ch}
+.tablewrap{overflow-x:auto;border-top:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 13px var(--mono);color:var(--mute);font-weight:500}
+td.w{font-weight:700}
+td.w small{display:block;font:400 14px/1.4 var(--sans);color:var(--mute);margin-top:2px}
+td.n{font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.p{font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;padding-right:0}
+th.p{text-align:right;padding-right:0}
+ol.process{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink);counter-reset:s}
+ol.process li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.process li::before{content:counter(s);font:500 15px var(--mono);color:var(--acc);padding-top:3px}
+ol.process b{display:block}
+ol.process span{color:var(--mute)}
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.shot{margin:0}
+.ph{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,var(--panel) 0 10px,transparent 10px 20px);border:1px solid var(--line);display:grid;place-items:center;font:400 13px var(--mono);color:var(--mute);text-align:center;padding:12px}
+.shot.big{grid-row:span 2}.shot.big .ph{aspect-ratio:auto;height:100%;min-height:280px}
+figcaption{font:400 12px/1.4 var(--mono);color:var(--mute);margin-top:6px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+section.faq{border-top:0}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 20px var(--mono);color:var(--acc);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.body{overflow:hidden}
+summary{transition:color .25s}summary:hover{color:var(--acc)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;max-width:60ch;color:var(--mute)}
+footer{border-top:2px solid var(--ink);padding:28px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;font:400 14px/1.6 var(--mono)}
+footer h3{font:500 13px var(--mono);color:var(--mute);margin:0 0 8px;font-weight:500}
+footer table{min-width:0}footer td{padding:3px 12px 3px 0;border:0}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr}
+ aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:28px 20px;gap:22px}
+ .cta{margin-top:0}
+ main{padding:36px 20px 0}
+ section{padding-bottom:56px}
+ .shots{grid-template-columns:1fr}.shot.big .ph{aspect-ratio:4/3;min-height:0}
+ footer{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="4" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="wrap">
+<aside>
+ <svg class="disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="var(--acc)"/><circle cx="100" cy="100" r="82" fill="none" stroke="var(--bg)" stroke-width="1.5" opacity=".6"/><circle cx="100" cy="100" r="62" fill="none" stroke="var(--bg)" stroke-width="9" stroke-dasharray="8 24.5"/><circle cx="100" cy="100" r="30" fill="var(--bg)"/><circle cx="100" cy="100" r="10" fill="var(--acc)"/></svg>
+ <div class="name">Гараж<b>11</b></div>
+ <h1>Ремонт двигателей, подвески и плановое ТО в Минске</h1>
+ <div class="status" id="status" data-open="false"><span class="dot"></span><span id="statusText">Пн–Сб 9:00–21:00</span></div>
+ <dl class="facts">
+  <dt>Адрес</dt><dd>Минск, район Немига,<br>ул. [улица], [дом]</dd>
+  <dt>Телефон</dt><dd><a href="tel:+375291234567">+375 (29) 123-45-67</a></dd>
+  <dt>Гарантия</dt><dd>24 месяца на работы</dd>
+ </dl>
+ <div class="cta glass"><span class="spec" aria-hidden="true"></span>
+  <a class="btn" href="tel:+375291234567"><span>Записаться на диагностику</span><span aria-hidden="true">↗</span></a>
+  <p class="note">Перезвоним за 10 минут. Запись без предоплаты.</p>
+ </div>
+</aside>
+
+<main>
+ <section id="price">
+  <h2>Работы и цены</h2>
+  <p class="lead">Цена «от» — для типового случая. Точную сумму называем после осмотра и согласовываем до начала работ.</p>
+  <div class="tablewrap" role="region" aria-label="Прайс-лист" tabindex="0">
+  <table>
+   <thead><tr><th scope="col">Работа</th><th scope="col">Срок</th><th scope="col" class="p">Цена</th></tr></thead>
+   <tbody>
+    <tr><td class="w">Компьютерная диагностика<small>Считываем ошибки, находим причину, не меняем детали наугад</small></td><td class="n">~1 ч</td><td class="p">от 80 BYN</td></tr>
+    <tr><td class="w">Ремонт двигателя<small>Дефектовка, ремонт, проверка после сборки</small></td><td class="n">по смете</td><td class="p">от 250 BYN</td></tr>
+    <tr><td class="w">Ремонт ходовой части<small>Рычаги, стойки, ступицы, сайлентблоки</small></td><td class="n">~2–4 ч</td><td class="p">от 120 BYN</td></tr>
+    <tr><td class="w">Кондиционер<small>Проверка герметичности и заправка</small></td><td class="n">~1–2 ч</td><td class="p">от 90 BYN</td></tr>
+    <tr><td class="w">Шиномонтаж<small>Диски любого диаметра</small></td><td class="n">~1 ч</td><td class="p">от 60 BYN</td></tr>
+    <tr><td class="w">Замена масла и фильтров</td><td class="n">по смете</td><td class="p">по смете</td></tr>
+    <tr><td class="w">Замена ремня или цепи ГРМ</td><td class="n">по смете</td><td class="p">по смете</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </section>
+
+ <section id="process">
+  <h2>Как идёт ремонт</h2>
+  <p class="lead">Порядок один для всех машин.</p>
+  <ol class="process">
+   <li><div><b>Осмотр и диагностика</b><span>Показываем, что нашли, и объясняем варианты.</span></div></li>
+   <li><div><b>Смета до работ</b><span>Начинаем после вашего «да». Сумма не растёт без звонка.</span></div></li>
+   <li><div><b>Фото и видео в мессенджер</b><span>Видите замену деталей по ходу ремонта.</span></div></li>
+   <li><div><b>Выдача и гарантия</b><span>Гарантия 24 месяца на работы.</span></div></li>
+  </ol>
+ </section>
+
+ <section id="works">
+  <h2>Бокс и инструмент</h2>
+  <p class="lead">Рабочие кадры без постановки.</p>
+  <div class="shots">
+   <figure class="shot big"><div class="ph">Место под фото:<br>рабочий бокс с подъёмником</div><figcaption>Бокс 1. Источник и лицензия — указать при замене.</figcaption></figure>
+   <figure class="shot"><div class="ph">Место под фото:<br>инструмент</div><figcaption>Рабочая зона мастера.</figcaption></figure>
+   <figure class="shot"><div class="ph">Место под фото:<br>двигатель в разборке</div><figcaption>Дефектовка двигателя.</figcaption></figure>
+  </div>
+ </section>
+
+ <section class="faq" id="faq">
+  <h2>Вопросы на приёмке</h2>
+  <p class="lead">Короткие ответы на то, что спрашивают чаще всего.</p>
+  <details><summary>Можно привезти свои запчасти?</summary><p>Можно. Работу сделаем, гарантия действует на работу, на детали — условия продавца.</p></details>
+  <details><summary>Можно посмотреть ремонт в боксе?</summary><p>Да, по договорённости с мастером. Если неудобно, пришлём фото и видео.</p></details>
+  <details><summary>Сколько занимает диагностика?</summary><p>Обычно около часа. Точное время назовёт администратор при записи.</p></details>
+  <details><summary>Есть зона ожидания?</summary><p>Есть, можно подождать на месте.</p></details>
+ </section>
+
+ <footer id="contacts">
+  <div>
+   <h3>Адрес</h3>
+   Минск, район Немига<br>ул. [улица], [дом]<br>
+   <a href="https://maps.google.com/?q=Минск+автосервис" target="_blank" rel="noreferrer">Открыть карту ↗</a><br>
+   <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+  </div>
+  <div>
+   <h3>Часы работы</h3>
+   <table><tbody>
+    <tr><td>Пн–Сб</td><td>9:00–21:00</td></tr>
+    <tr><td>Вс</td><td>выходной</td></tr>
+   </tbody></table>
+   <h3 style="margin-top:14px">Реквизиты</h3>
+   [Наименование, УНП]
+  </div>
+ </footer>
+</main>
+</div>
+<script>
+(function(){
+ var el=document.getElementById('status'),t=document.getElementById('statusText');
+ var d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+ var open=day!==0&&h>=9&&h<21;
+ el.setAttribute('data-open',open);
+ t.textContent=open?'Открыто сегодня до 21:00':(day===0?'Сегодня выходной. Пн–Сб 9:00–21:00':'Закрыто. Пн–Сб 9:00–21:00');
+})();
+(function(){
+ var M=window.Motion;
+ if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var g=document.querySelector('.glass'),disc=document.querySelector('.disc'),spec=g.querySelector('.spec');
+ M.animate(g,{opacity:[0,1],y:[18,0],scale:[.96,1]},{type:'spring',bounce:.25,duration:.9});
+ M.scroll(M.animate(disc,{rotate:[0,360]},{ease:'linear'}));
+ g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect();M.animate(spec,{x:e.clientX-r.left,y:e.clientY-r.top,opacity:1},{type:'spring',stiffness:220,damping:24});});
+ g.addEventListener('pointerleave',function(){M.animate(spec,{opacity:0},{duration:.3});});
+})();
+</script>
+<script>
+(function(){
+ var M=window.Motion;
+ if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var ease=[.22,1,.36,1];
+ document.querySelectorAll('.faq details').forEach(function(d){
+  var p=d.querySelector('p'),b=document.createElement('div');
+  b.className='body';d.insertBefore(b,p);b.appendChild(p);
+  var s=d.querySelector('summary'),state=d.open?'open':'closed',anim=null,tok=0;
+  s.addEventListener('click',function(e){
+   e.preventDefault();
+   var opening=state!=='open';state=opening?'open':'closed';
+   if(anim)anim.stop();
+   var from=d.open?b.offsetHeight:0;
+   if(opening)d.open=true;
+   var to=opening?b.scrollHeight:0,t=++tok;
+   anim=M.animate(b,{height:[from+'px',to+'px'],opacity:opening?[from?1:0,1]:[1,0]},{duration:.5,ease:ease});
+   anim.finished.then(function(){
+    if(t!==tok)return;
+    b.style.height='';b.style.opacity='';
+    if(!opening)d.open=false;
+   }).catch(function(){});
+  });
+ });
+})();
+</script>
+</body>
+</html>
